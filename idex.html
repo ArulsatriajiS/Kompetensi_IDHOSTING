@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arul Satriaji - Frontend Developer</title>
+    
+    <!-- Integrasi Tailwind via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        darkBg: '#121212',
+                        darkCard: '#1E1E1E',
+                        accent: '#00D8FF',
+                        lightAccent: '#0369A1' /* cyan-700 untuk light mode */
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome untuk Ikon Sosial Media -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        /* Animasi sederhana saat hover card */
+        .hover-card { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .hover-card:hover { transform: translateY(-5px); }
+    </style>
+</head>
+<body class="bg-gray-50 dark:bg-darkBg text-gray-900 dark:text-white transition-colors duration-300 min-h-screen flex flex-col">
+    
+    <!-- Header / Navbar Sticky dengan Glassmorphism -->
+    <header class="sticky top-0 z-50 bg-white/80 dark:bg-darkBg/80 backdrop-blur-md shadow-sm dark:shadow-none border-b border-gray-200 dark:border-gray-800 transition-all duration-300">
+        <nav class="flex justify-between items-center px-6 md:px-12 py-4 w-full max-w-7xl mx-auto">
+            <h1 class="font-bold text-2xl tracking-tighter">Arul<span class="text-accent dark:text-accent text-lightAccent">.</span></h1>
+            
+            <div class="flex items-center gap-4 md:gap-8">
+                <div class="hidden md:flex gap-6 font-semibold text-sm">
+                    <a href="#about" data-i18n="nav_about" class="hover:text-lightAccent dark:hover:text-accent transition duration-300">Tentang</a>
+                    <a href="#portfolio" data-i18n="nav_portfolio" class="hover:text-lightAccent dark:hover:text-accent transition duration-300">Portfolio</a>
+                    <a href="#contact" data-i18n="nav_contact" class="hover:text-lightAccent dark:hover:text-accent transition duration-300">Kontak</a>
+                </div>
+
+                <!-- Kontrol Tema & Bahasa -->
+                <div class="flex items-center gap-3">
+                    <button id="langToggle" class="text-xs font-bold bg-gray-100 dark:bg-darkCard border border-gray-200 dark:border-gray-700 px-3 py-1.5 rounded-full hover:bg-gray-200 dark:hover:bg-gray-600 transition">
+                        ID | EN
+                    </button>
+                    <button id="themeToggle" class="flex items-center justify-center w-9 h-9 text-sm bg-gray-100 dark:bg-darkCard border border-gray-200 dark:border-gray-700 rounded-full hover:bg-gray-200 dark:hover:bg-gray-600 transition shadow-sm">
+                        🌙
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- 1. Hero Section -->
+    <main class="flex-grow flex items-center justify-center px-6 py-20 md:py-32">
+        <div class="max-w-4xl mx-auto text-center">
+            <div data-i18n="badge" class="inline-block px-4 py-1.5 rounded-full bg-cyan-50 dark:bg-accent/10 text-lightAccent dark:text-accent font-semibold text-sm mb-6 border border-cyan-200 dark:border-accent/20">
+                👋 Halo, saya Arul Satriaji
+            </div>
+            
+            <h2 id="headline" class="text-4xl md:text-6xl font-extrabold leading-tight mb-6">
+                Membangun Pengalaman Digital yang <span class="text-lightAccent dark:text-accent">Responsif & Inovatif.</span>
+            </h2>
+            
+            <p class="text-lg md:text-xl text-gray-600 dark:text-gray-400 mb-10 max-w-2xl mx-auto italic font-medium">
+                "Designing the Future: Beyond Portfolio, Build Your Legacy"
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#portfolio" data-i18n="btn_work" class="px-8 py-3.5 bg-lightAccent dark:bg-accent text-white dark:text-darkBg font-bold rounded-full hover:opacity-90 transition dark:shadow-[0_0_20px_rgba(0,216,255,0.3)] shadow-[0_0_15px_rgba(3,105,161,0.3)]">
+                    Lihat Karya Saya
+                </a>
+                <a href="CV_Arul_Satriaji_Frontend_AI.pdf" target="_blank" data-i18n="btn_cv" class="px-8 py-3.5 bg-transparent border-2 border-gray-300 dark:border-gray-700 font-bold rounded-full hover:border-lightAccent dark:hover:border-accent hover:text-lightAccent dark:hover:text-accent transition">
+                    Unduh CV Saya
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Seksi About -->
+    <section id="about" class="w-full max-w-7xl mx-auto px-6 py-20 border-t border-gray-200 dark:border-gray-800 scroll-mt-20">
+        <div class="flex flex-col md:flex-row gap-12 items-center">
+            <div class="w-full md:w-1/2">
+                <h3 data-i18n="about_title" class="text-3xl font-bold mb-6">Tentang Saya</h3>
+                <p data-i18n="about_desc1" class="text-gray-600 dark:text-gray-400 mb-4 leading-relaxed">
+                    Saya adalah mahasiswa semester 4 Program Studi Pendidikan Informatika di Universitas Hamzanwadi. Memiliki ketertarikan mendalam pada pengembangan web frontend dan eksplorasi Machine Learning.
+                </p>
+                <p data-i18n="about_desc2" class="text-gray-600 dark:text-gray-400 mb-6 leading-relaxed">
+                    Selain aktif di dunia akademik, saya juga berkarir sebagai freelance programmer dan memiliki pengalaman profesional di industri financial technology bersama Ajaib. Saya menggabungkan logika pemrograman yang kuat dengan estetika desain untuk menciptakan solusi digital yang berdampak.
+                </p>
+                <div class="flex flex-wrap gap-3">
+                    <!-- Tech Stack Utama -->
+                    <span class="px-4 py-2 bg-gray-100 dark:bg-darkCard rounded-lg text-sm font-bold flex items-center gap-2"><i class="fa-brands fa-figma text-pink-500"></i> Figma</span>
+                    <span class="px-4 py-2 bg-gray-100 dark:bg-darkCard rounded-lg text-sm font-bold flex items-center gap-2"><i class="fa-brands fa-react text-cyan-400"></i> React</span>
+                    <span class="px-4 py-2 bg-gray-100 dark:bg-darkCard rounded-lg text-sm font-bold flex items-center gap-2"><i class="fa-brands fa-python text-yellow-500"></i> Python</span>
+                    <span class="px-4 py-2 bg-gray-100 dark:bg-darkCard rounded-lg text-sm font-bold flex items-center gap-2"><i class="fa-brands fa-php text-indigo-400"></i> PHP</span>
+                    
+                    <!-- Tech Stack Tambahan -->
+                    <span class="px-4 py-2 bg-gray-100 dark:bg-darkCard rounded-lg text-sm font-bold flex items-center gap-2"><i class="fa-brands fa-html5 text-orange-500"></i> HTML</span>
+                    <span class="px-4 py-2 bg-gray-100 dark:bg-darkCard rounded-lg text-sm font-bold flex items-center gap-2"><i class="fa-brands fa-css3-alt text-blue-500"></i> CSS</span>
+                    <span class="px-4 py-2 bg-gray-100 dark:bg-darkCard rounded-lg text-sm font-bold flex items-center gap-2"><i class="fa-brands fa-js text-yellow-400"></i> JavaScript</span>
+                    <span class="px-4 py-2 bg-gray-100 dark:bg-darkCard rounded-lg text-sm font-bold flex items-center gap-2"><i class="fa-solid fa-wind text-cyan-500"></i> Tailwind CSS</span>
+                    <span class="px-4 py-2 bg-gray-100 dark:bg-darkCard rounded-lg text-sm font-bold flex items-center gap-2"><i class="fa-brands fa-bootstrap text-purple-600"></i> Bootstrap</span>
+                </div>
+            </div>
+           <div class="w-full md:w-1/2 flex justify-center">
+                <!-- Frame Foto dengan Efek Gradient dan Shadow -->
+                <div class="w-72 h-72 md:w-80 md:h-80 rounded-3xl bg-gradient-to-tr from-lightAccent to-accent p-1 shadow-2xl transform rotate-3 hover:rotate-0 transition-transform duration-300">
+                    <div class="w-full h-full bg-gray-200 dark:bg-darkCard rounded-[22px] overflow-hidden">
+                        <!-- Panggil file fotomu di sini -->
+                        <!-- Catatan: object-top digunakan agar fokus gambar tetap di area wajah/kepala -->
+                        <img src="foto saya.jpeg" alt="Potret Arul Satriaji" class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500">
+                    </div>
+            </div>
+    </section>
+
+    <!-- 2. Portfolio Section -->
+    <section id="portfolio" class="w-full max-w-7xl mx-auto px-6 py-20 border-t border-gray-200 dark:border-gray-800">
+        <div class="text-center mb-16">
+            <h3 data-i18n="proj_title" class="text-3xl font-bold mb-4">Proyek & Pencapaian</h3>
+            <p data-i18n="proj_subtitle" class="text-gray-600 dark:text-gray-400">Karya inovatif dan bukti dedikasi saya di bidang teknologi.</p>
+        </div>
+        
+        <!-- Showcase Proyek (Mooduit) -->
+        <div class="bg-white dark:bg-darkCard rounded-3xl p-6 md:p-8 shadow-sm border border-gray-100 dark:border-gray-800 flex flex-col md:flex-row gap-8 items-center mb-20 hover-card">
+            <!-- Gambar Logo Proyek -->
+            <div class="w-full md:w-1/3 bg-[#0A0F1E] rounded-2xl p-8 flex items-center justify-center aspect-square">
+                <!-- Memanggil gambar Logo MOODUIT.jpg yang telah kamu siapkan -->
+                <img src="Logo MOODUIT.png" alt="Logo Mooduit" class="w-full h-full object-contain rounded-xl shadow-lg">
+            </div>
+            
+            <!-- Deskripsi Proyek -->
+            <div class="w-full md:w-2/3 text-left">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="px-3 py-1 bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300 text-xs font-bold rounded-full">Web App</span>
+                    <h4 class="text-2xl font-bold">Mooduit</h4>
+                </div>
+                <p data-i18n="mooduit_desc" class="text-gray-600 dark:text-gray-400 mb-6 leading-relaxed">
+                    Aplikasi manajemen portofolio finansial yang dirancang untuk membantu pengguna melacak anggaran dan investasi dengan antarmuka yang ramah pengguna. Dibangun sebagai proyek unggulan dengan performa tinggi dan desain responsif.
+                </p>
+                <div class="flex flex-wrap gap-2 mb-6">
+                    <span class="px-3 py-1 border border-gray-200 dark:border-gray-700 rounded-md text-sm font-semibold">Figma</span>
+                    <span class="px-3 py-1 border border-gray-200 dark:border-gray-700 rounded-md text-sm font-semibold">HTML & CSS</span>
+                    <span class="px-3 py-1 border border-gray-200 dark:border-gray-700 rounded-md text-sm font-semibold">Tailwind CSS</span>
+                    <span class="px-3 py-1 border border-gray-200 dark:border-gray-700 rounded-md text-sm font-semibold">React</span>
+                    <span class="px-3 py-1 border border-gray-200 dark:border-gray-700 rounded-md text-sm font-semibold">PHP</span>
+                </div>
+                <a href="https://mooduit-vibe-coding.vercel.app/" class="text-lightAccent dark:text-accent font-bold hover:underline inline-flex items-center gap-2">
+                    Live Preview <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Galeri Sertifikat -->
+        <h4 data-i18n="cert_title" class="text-2xl font-bold mb-8 text-center">Galeri Sertifikat</h4>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+            
+            <!-- Sertifikat 1: AI Course 1 -->
+            <div class="bg-white dark:bg-darkCard p-4 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 hover-card group cursor-pointer">
+                <div class="bg-gray-200 dark:bg-gray-700 aspect-[4/3] rounded-xl mb-4 flex items-center justify-center overflow-hidden">
+                    <img src="WhatsApp Image 2026-05-27 at 09.41.58.jpeg" alt="Sertifikat Course 1 AI" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                </div>
+                <h5 data-i18n="cert_1_title" class="font-bold text-center text-sm md:text-base mb-1">Course 1: Pelatihan AI Fluency IOE-Microsoft</h5>
+                <p class="text-xs text-center text-gray-500 dark:text-gray-400">28 April 2026</p>
+            </div>
+            
+            <!-- Sertifikat 2: AI Course 2 -->
+            <div class="bg-white dark:bg-darkCard p-4 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 hover-card group cursor-pointer">
+                <div class="bg-gray-200 dark:bg-gray-700 aspect-[4/3] rounded-xl mb-4 flex items-center justify-center overflow-hidden">
+                    <img src="WhatsApp Image 2026-05-27 at 09.41.58 (1).jpeg" alt="Sertifikat Course 2 AI" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                </div>
+                <h5 data-i18n="cert_2_title" class="font-bold text-center text-sm md:text-base mb-1">Course 2: Pelatihan AI Fluency IOE-Microsoft</h5>
+                <p class="text-xs text-center text-gray-500 dark:text-gray-400">3 Mei 2026</p>
+            </div>
+
+            <!-- Sertifikat 3: Seminar Nasional -->
+            <div class="bg-white dark:bg-darkCard p-4 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 hover-card group cursor-pointer">
+                <div class="bg-gray-200 dark:bg-gray-700 aspect-[4/3] rounded-xl mb-4 flex items-center justify-center overflow-hidden">
+                    <img src="WhatsApp Image 2026-05-27 at 09.38.55.jpeg" alt="Sertifikat Seminar Nasional" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                </div>
+                <h5 data-i18n="cert_3_title" class="font-bold text-center text-sm md:text-base mb-1">Seminar Nasional Informatika Univ. Hamzanwadi</h5>
+                <p class="text-xs text-center text-gray-500 dark:text-gray-400">9 November 2024</p>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- 3. Contact Section -->
+    <section id="contact" class="w-full bg-white dark:bg-[#151515] py-20 border-t border-gray-200 dark:border-gray-800">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h3 data-i18n="contact_title" class="text-3xl font-bold mb-4">Mari Berkolaborasi</h3>
+            <p data-i18n="contact_subtitle" class="text-gray-600 dark:text-gray-400 mb-10">Tertarik untuk membangun legacy digital bersama? Hubungi saya melalui platform di bawah ini.</p>
+            
+            <div class="flex flex-wrap justify-center gap-6">
+                <!-- GitHub -->
+                <a href="https://github.com/arulsatriaji5" target="_blank" class="w-16 h-16 flex items-center justify-center rounded-full bg-gray-100 dark:bg-darkCard text-gray-800 dark:text-white hover:bg-lightAccent hover:text-white dark:hover:bg-accent dark:hover:text-darkBg transition-all duration-300 shadow-sm text-2xl">
+                    <i class="fa-brands fa-github"></i>
+                </a>
+                
+                <!-- Email -->
+                <a href="mailto:arulsatriaji5@gmail.com" class="w-16 h-16 flex items-center justify-center rounded-full bg-gray-100 dark:bg-darkCard text-gray-800 dark:text-white hover:bg-lightAccent hover:text-white dark:hover:bg-accent dark:hover:text-darkBg transition-all duration-300 shadow-sm text-2xl">
+                    <i class="fa-solid fa-envelope"></i>
+                </a>
+                
+                <!-- LinkedIn -->
+                <a href="https://www.linkedin.com/in/arul-satriaji-1696a23a1?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" class="w-16 h-16 flex items-center justify-center rounded-full bg-gray-100 dark:bg-darkCard text-gray-800 dark:text-white hover:bg-lightAccent hover:text-white dark:hover:bg-accent dark:hover:text-darkBg transition-all duration-300 shadow-sm text-2xl">
+                    <i class="fa-brands fa-linkedin-in"></i>
+                </a>
+                
+                <!-- Instagram -->
+                <a href="https://www.instagram.com/arul_satriaji_?igsh=MWl3dzN6dzgwOGVmcg==" target="_blank" class="w-16 h-16 flex items-center justify-center rounded-full bg-gray-100 dark:bg-darkCard text-gray-800 dark:text-white hover:bg-lightAccent hover:text-white dark:hover:bg-accent dark:hover:text-darkBg transition-all duration-300 shadow-sm text-2xl">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-6 text-center border-t border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-darkBg">
+        <p class="text-sm text-gray-500 dark:text-gray-400 font-medium">
+            &copy; 2026 Arul Satriaji. Universitas Hamzanwadi.
+        </p>
+    </footer>
+
+    <!-- SCRIPT LOGIKA -->
+    <script>
+        /* 1. LOGIKA DARK MODE */
+        const themeToggle = document.getElementById('themeToggle');
+        const htmlElement = document.documentElement;
+        
+        const currentTheme = localStorage.getItem('theme');
+        if (currentTheme === 'dark') {
+            htmlElement.classList.add('dark');
+            themeToggle.textContent = '☀️';
+        } else {
+            themeToggle.textContent = '🌙';
+        }
+
+        themeToggle.addEventListener('click', () => {
+            htmlElement.classList.toggle('dark');
+            let theme = 'light';
+            
+            if (htmlElement.classList.contains('dark')) {
+                themeToggle.textContent = '☀️';
+                theme = 'dark';
+            } else {
+                themeToggle.textContent = '🌙';
+            }
+            localStorage.setItem('theme', theme);
+        });
+
+        /* 2. LOGIKA BILINGUAL (ID / EN) */
+        const langToggle = document.getElementById('langToggle');
+        let currentLang = 'id';
+
+        const i18n = {
+            id: {
+                nav_about: "Tentang",
+                nav_portfolio: "Portfolio",
+                nav_contact: "Kontak",
+                badge: "👋 Halo, saya Arul Satriaji",
+                btn_work: "Lihat Karya Saya",
+                btn_cv: "Unduh CV Saya",
+                proj_title: "Proyek & Pencapaian",
+                proj_subtitle: "Karya inovatif dan bukti dedikasi saya di bidang teknologi.",
+                mooduit_desc: "Aplikasi manajemen portofolio finansial yang dirancang untuk membantu pengguna melacak anggaran dan investasi dengan antarmuka yang ramah pengguna. Dibangun sebagai proyek unggulan dengan performa tinggi dan desain responsif.",
+                cert_title: "Galeri Sertifikat",
+                cert_1_title: "Course 1: Pelatihan AI Fluency IOE-Microsoft",
+                cert_2_title: "Course 2: Pelatihan AI Fluency IOE-Microsoft",
+                cert_3_title: "Seminar Nasional Informatika Univ. Hamzanwadi",
+                contact_title: "Mari Berkolaborasi",
+                contact_subtitle: "Tertarik untuk membangun legacy digital bersama? Hubungi saya melalui platform di bawah ini."
+            },
+            en: {
+                nav_about: "About",
+                nav_portfolio: "Portfolio",
+                nav_contact: "Contact",
+                badge: "👋 Hello, I'm Arul Satriaji",
+                btn_work: "View My Works",
+                btn_cv: "Download My CV",
+                proj_title: "Projects & Achievements",
+                proj_subtitle: "Innovative works and proof of my dedication in technology.",
+                mooduit_desc: "A financial portfolio management application designed to help users track budgets and investments with a user-friendly interface. Built as a flagship project with high performance and responsive design.",
+                cert_title: "Certificates Gallery",
+                cert_1_title: "Course 1: IOE-Microsoft AI Fluency Training",
+                cert_2_title: "Course 2: IOE-Microsoft AI Fluency Training",
+                cert_3_title: "National Informatics Seminar Univ. Hamzanwadi",
+                contact_title: "Let's Collaborate",
+                contact_subtitle: "Interested in building a digital legacy together? Connect with me through the platforms below."
+            },
+            id: {
+                // ... (biarkan yang lama tetap ada) ...
+                about_title: "Tentang Saya",
+                about_desc1: "Saya adalah mahasiswa semester 4 Program Studi Pendidikan Informatika di Universitas Hamzanwadi. Memiliki ketertarikan mendalam pada pengembangan web frontend dan eksplorasi Machine Learning.",
+                about_desc2: "Selain aktif di dunia akademik, saya juga berkarir sebagai freelance programmer dan memiliki pengalaman profesional di industri financial technology bersama Ajaib. Saya menggabungkan logika pemrograman yang kuat dengan estetika desain untuk menciptakan solusi digital yang berdampak.",
+                cert_1_date: "28 April 2026",
+                cert_2_date: "3 Mei 2026",
+                cert_3_date: "9 November 2024"
+            },
+            en: {
+                // ... (biarkan yang lama tetap ada) ...
+                about_title: "About Me",
+                about_desc1: "I am a 4th-semester Informatics Education student at Universitas Hamzanwadi, with a deep interest in frontend web development and Machine Learning exploration.",
+                about_desc2: "Beyond academia, I work as a freelance programmer and have professional experience in the fintech industry with Ajaib. I combine strong programming logic with design aesthetics to create impactful digital solutions.",
+                cert_1_date: "April 28, 2026",
+                cert_2_date: "May 3, 2026",
+                cert_3_date: "November 9, 2024"
+            }
+        };
+
+        const headlines = {
+            id: "Membangun Pengalaman Digital yang <span class='text-lightAccent dark:text-accent'>Responsif & Inovatif.</span>",
+            en: "Building Digital Experiences that are <span class='text-lightAccent dark:text-accent'>Responsive & Innovative.</span>"
+        };
+
+        langToggle.addEventListener('click', () => {
+            currentLang = currentLang === 'id' ? 'en' : 'id';
+            
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (i18n[currentLang][key]) {
+                    el.textContent = i18n[currentLang][key];
+                }
+            });
+
+            document.getElementById('headline').innerHTML = headlines[currentLang];
+            langToggle.textContent = currentLang === 'id' ? 'ID | EN' : 'EN | ID';
+        });
+    </script>
+</body>
+</html>
